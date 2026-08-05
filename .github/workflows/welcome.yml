@@ -1,0 +1,28 @@
+name: First Action Demo
+
+# Trigger whenever code is pushed to main or manually via the Actions tab
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  demo-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Print welcome message
+        run: |
+          echo "GitHub Action executed successfully!"
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Repository: ${{ github.repository }}"
+
+      - name: System diagnostic check
+        run: |
+          echo "Current date and time:"
+          date
+          echo "Machine Info:"
+          uname -a
